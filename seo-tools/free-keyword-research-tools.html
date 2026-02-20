@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Keyword Research Tools - SimpleSEO</title>
+    <meta name="description"
+        content="Discover the best free keyword research tools to find profitable keywords for your SEO. Step-by-step guide to using each tool effectively.">
+    <link rel="canonical" href="https://simpleseo.blog/seo-tools/free-keyword-research-tools.html">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: #1a1a2e;
+            line-height: 1.8;
+            background: #f8f9fa
+        }
+
+        a {
+            color: #e94560;
+            text-decoration: none
+        }
+
+        a:hover {
+            color: #c73550
+        }
+
+        .site-header {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            color: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, .15)
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #fff
+        }
+
+        .logo span {
+            color: #e94560
+        }
+
+        .nav-toggle {
+            display: none;
+            background: 0 0;
+            border: 0;
+            color: #fff;
+            font-size: 1.5rem;
+            cursor: pointer
+        }
+
+        .main-nav ul {
+            list-style: none;
+            display: flex;
+            gap: 8px
+        }
+
+        .main-nav a {
+            color: rgba(255, 255, 255, .85);
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-size: .9rem;
+            font-weight: 500
+        }
+
+        .main-nav a:hover,
+        .main-nav a.active {
+            color: #fff;
+            background: rgba(233, 69, 96, .2)
+        }
+
+        .post-hero {
+            background: linear-gradient(135deg, #1a1a2e, #16213e 50%, #0f3460);
+            color: #fff;
+            padding: 60px 20px;
+            text-align: center
+        }
+
+        .post-hero .breadcrumb {
+            font-size: .85rem;
+            color: rgba(255, 255, 255, .6);
+            margin-bottom: 16px
+        }
+
+        .post-hero .breadcrumb a {
+            color: rgba(255, 255, 255, .7)
+        }
+
+        .post-hero h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.3
+        }
+
+        .post-hero .post-meta {
+            color: rgba(255, 255, 255, .6);
+            font-size: .9rem
+        }
+
+        .container {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 0 20px
+        }
+
+        .article-body {
+            padding: 50px 0
+        }
+
+        .article-body h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 40px 0 16px
+        }
+
+        .article-body p {
+            color: #444;
+            margin-bottom: 16px;
+            font-size: 1.02rem
+        }
+
+        .article-body ul,
+        .article-body ol {
+            margin: 16px 0;
+            padding-left: 24px;
+            color: #444
+        }
+
+        .article-body li {
+            margin-bottom: 8px
+        }
+
+        .tool-card {
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 20px 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, .04)
+        }
+
+        .tool-card h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #1a1a2e
+        }
+
+        .tool-card .tool-badge {
+            display: inline-block;
+            background: #4caf50;
+            color: #fff;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: .75rem;
+            font-weight: 600;
+            margin-bottom: 10px
+        }
+
+        .tool-card .best-for {
+            font-size: .9rem;
+            color: #e94560;
+            font-weight: 600;
+            margin-bottom: 6px
+        }
+
+        .image-placeholder {
+            background: linear-gradient(135deg, #e9ecef, #dee2e6);
+            border: 2px dashed #adb5bd;
+            border-radius: 12px;
+            padding: 60px 20px;
+            text-align: center;
+            color: #6c757d;
+            font-weight: 600;
+            margin: 28px 0 8px
+        }
+
+        .ai-prompt {
+            background: #f0f0f5;
+            border-left: 4px solid #e94560;
+            padding: 12px 16px;
+            font-size: .82rem;
+            color: #6c757d;
+            margin-bottom: 28px;
+            border-radius: 0 8px 8px 0
+        }
+
+        .tip-box {
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+            border-left: 4px solid #4caf50;
+            padding: 16px 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 24px 0
+        }
+
+        .tip-box strong {
+            color: #2e7d32
+        }
+
+        .summary-box {
+            background: #fff;
+            border: 2px solid #e94560;
+            border-radius: 12px;
+            padding: 28px;
+            margin: 40px 0
+        }
+
+        .summary-box h2 {
+            margin-top: 0;
+            color: #e94560
+        }
+
+        .related-posts {
+            background: #fff;
+            border-radius: 12px;
+            padding: 32px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, .06);
+            border: 1px solid #eee;
+            margin: 40px 0
+        }
+
+        .related-posts h2 {
+            margin-top: 0
+        }
+
+        .related-posts ul {
+            list-style: none;
+            padding: 0
+        }
+
+        .related-posts li {
+            margin-bottom: 12px;
+            padding-left: 20px;
+            position: relative
+        }
+
+        .related-posts li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #e94560;
+            font-weight: 700
+        }
+
+        .site-footer {
+            background: #1a1a2e;
+            color: rgba(255, 255, 255, .7);
+            padding: 40px 20px;
+            margin-top: 60px
+        }
+
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px
+        }
+
+        .footer-col h4 {
+            color: #fff;
+            margin-bottom: 16px;
+            font-weight: 600
+        }
+
+        .footer-col ul {
+            list-style: none
+        }
+
+        .footer-col li {
+            margin-bottom: 8px
+        }
+
+        .footer-col a {
+            color: rgba(255, 255, 255, .6);
+            font-size: .9rem
+        }
+
+        .footer-col a:hover {
+            color: #e94560
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 30px auto 0;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, .1);
+            text-align: center;
+            font-size: .85rem
+        }
+
+        @media(max-width:768px) {
+            .nav-toggle {
+                display: block
+            }
+
+            .main-nav {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background: #1a1a2e;
+                padding: 20px
+            }
+
+            .main-nav.active {
+                display: block
+            }
+
+            .main-nav ul {
+                flex-direction: column;
+                gap: 4px
+            }
+
+            .main-nav a {
+                display: block;
+                padding: 10px 14px
+            }
+
+            .post-hero h1 {
+                font-size: 1.7rem
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="header-inner"><a href="/" class="logo">Simple<span>SEO</span></a><button class="nav-toggle"
+                onclick="document.querySelector('.main-nav').classList.toggle('active')"
+                aria-label="Toggle menu">☰</button>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/seo-basics/">SEO Basics</a></li>
+                    <li><a href="/on-page-seo/">On-Page SEO</a></li>
+                    <li><a href="/technical-seo/">Technical SEO</a></li>
+                    <li><a href="/off-page-seo/">Off-Page SEO</a></li>
+                    <li><a href="/content-seo/">Content SEO</a></li>
+                    <li><a href="/seo-tools/" class="active">SEO Tools</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="post-hero">
+        <div class="breadcrumb"><a href="/">Home</a> / <a href="/seo-tools/">SEO Tools</a> / Free Keyword Tools</div>
+        <h1>Free Keyword Research Tools</h1>
+        <p class="post-meta">SEO Tools · 10 min read</p>
+    </section>
+
+    <main>
+        <article class="article-body">
+            <div class="container">
+
+                <div class="image-placeholder">Feature Image Here</div>
+                <p class="ai-prompt">AI IMAGE PROMPT: a flat illustration showing a collection of free keyword research
+                    tools as app icons arranged around a magnifying glass with keywords inside it, free tools concept,
+                    clean white background, colorful tool icons, modern flat style</p>
+
+                <p>You do not need to spend money to find great keywords. Several powerful tools are completely free,
+                    and they can give you all the data you need to start your <a
+                        href="/seo-basics/keyword-research.html">keyword research</a>.</p>
+
+                <p>This guide covers the best free keyword research tools and shows you how to use each one.</p>
+
+                <h2>1. Google Keyword Planner</h2>
+
+                <div class="tool-card">
+                    <span class="tool-badge">100% Free</span>
+                    <p class="best-for">Best for: Search volume data and keyword ideas</p>
+                    <h3>What It Does</h3>
+                    <p>Google Keyword Planner is built into Google Ads. You need a Google Ads account to access it, but
+                        you do not need to run any ads or spend money.</p>
+                    <p>It shows estimated monthly search volumes, keyword difficulty indicators, and related keyword
+                        suggestions.</p>
+                    <h3>How to Use It</h3>
+                    <ol>
+                        <li>Go to ads.google.com and create a free account</li>
+                        <li>Navigate to Tools → Keyword Planner</li>
+                        <li>Choose "Discover new keywords"</li>
+                        <li>Enter a seed keyword related to your topic</li>
+                        <li>Filter by location and language</li>
+                        <li>Export the results to a spreadsheet for analysis</li>
+                    </ol>
+                </div>
+
+                <div class="image-placeholder">Image: Google Keyword Planner Interface</div>
+                <p class="ai-prompt">AI IMAGE PROMPT: a flat illustration showing the Google Keyword Planner interface
+                    with a search bar at top and keyword results in a table below with columns for search volume and
+                    competition, keyword discovery concept, clean white background, Google blue colors</p>
+
+                <h2>2. Google Search Console</h2>
+
+                <div class="tool-card">
+                    <span class="tool-badge">100% Free</span>
+                    <p class="best-for">Best for: Finding keywords you already rank for</p>
+                    <h3>What It Does</h3>
+                    <p><a href="/seo-tools/google-search-console.html">Google Search Console</a> shows you the actual
+                        keywords that bring traffic to your site. This is real data, not estimates.</p>
+                    <h3>How to Use It for Keyword Research</h3>
+                    <ol>
+                        <li>Open Search Console and go to Performance</li>
+                        <li>Click on "Queries" to see your keywords</li>
+                        <li>Sort by impressions to find high-visibility keywords</li>
+                        <li>Look for keywords with positions 8-20 — these are easy wins</li>
+                        <li>Create or optimize content targeting these keywords</li>
+                    </ol>
+                </div>
+
+                <h2>3. AnswerThePublic</h2>
+
+                <div class="tool-card">
+                    <span class="tool-badge">Free (limited)</span>
+                    <p class="best-for">Best for: Finding questions people ask</p>
+                    <h3>What It Does</h3>
+                    <p>AnswerThePublic takes a keyword and shows you hundreds of questions, comparisons, and
+                        prepositions people search for. It helps you understand what your audience wants to know.</p>
+                    <h3>How to Use It</h3>
+                    <ol>
+                        <li>Go to answerthepublic.com</li>
+                        <li>Enter a seed keyword (e.g., "SEO")</li>
+                        <li>Browse the question results (what, how, why, when, where)</li>
+                        <li>Pick questions relevant to your audience</li>
+                        <li>Create content that answers these questions thoroughly</li>
+                    </ol>
+                    <p>This is perfect for planning your <a href="/content-seo/content-strategy.html">content
+                            strategy</a>.</p>
+                </div>
+
+                <div class="image-placeholder">Image: AnswerThePublic Results</div>
+                <p class="ai-prompt">AI IMAGE PROMPT: a flat illustration showing a visualization of question-based
+                    keywords branching out from a central topic like a mind map, with who, what, when, where, why
+                    branches, question research concept, clean white background, colorful branches</p>
+
+                <h2>4. Google Trends</h2>
+
+                <div class="tool-card">
+                    <span class="tool-badge">100% Free</span>
+                    <p class="best-for">Best for: Comparing keyword popularity over time</p>
+                    <h3>What It Does</h3>
+                    <p>Google Trends shows how interest in a keyword changes over time. It is great for spotting
+                        seasonal trends, rising topics, and comparing keyword popularity.</p>
+                    <h3>How to Use It</h3>
+                    <ol>
+                        <li>Go to trends.google.com</li>
+                        <li>Enter a keyword to see its trend over time</li>
+                        <li>Compare up to 5 keywords side by side</li>
+                        <li>Filter by region, time period, and category</li>
+                        <li>Check "Related queries" for new keyword ideas</li>
+                    </ol>
+                </div>
+
+                <h2>5. Ubersuggest (Free Version)</h2>
+
+                <div class="tool-card">
+                    <span class="tool-badge">Free (limited)</span>
+                    <p class="best-for">Best for: All-in-one keyword data</p>
+                    <h3>What It Does</h3>
+                    <p>Ubersuggest gives you search volume, keyword difficulty, CPC, and content ideas. The free version
+                        allows a few searches per day.</p>
+                    <h3>How to Use It</h3>
+                    <ol>
+                        <li>Go to neilpatel.com/ubersuggest</li>
+                        <li>Enter your seed keyword</li>
+                        <li>Review search volume and SEO difficulty</li>
+                        <li>Check the "Keyword Ideas" tab for related keywords</li>
+                        <li>Look at "Content Ideas" to see what ranks</li>
+                    </ol>
+                </div>
+
+                <h2>6. Google Autocomplete</h2>
+
+                <div class="tool-card">
+                    <span class="tool-badge">100% Free</span>
+                    <p class="best-for">Best for: Quick keyword ideas</p>
+                    <h3>What It Does</h3>
+                    <p>Simply start typing a keyword in Google's search bar. The suggestions that appear are real
+                        searches people make. These are instant long-tail keyword ideas.</p>
+                    <h3>How to Use It</h3>
+                    <ol>
+                        <li>Go to Google.com</li>
+                        <li>Type your keyword slowly</li>
+                        <li>Note the suggestions that appear</li>
+                        <li>Add different letters after your keyword to get more suggestions</li>
+                        <li>Check "People also ask" and "Related searches" on results pages</li>
+                    </ol>
+                </div>
+
+                <div class="image-placeholder">Image: Google Autocomplete Keywords</div>
+                <p class="ai-prompt">AI IMAGE PROMPT: a flat illustration showing Google search bar with autocomplete
+                    dropdown suggestions appearing below a typed keyword, keyword discovery from search suggestions
+                    concept, clean white background, Google brand colors, modern flat design</p>
+
+                <h2>How to Pick the Right Keywords</h2>
+
+                <p>Finding keywords is just the first step. You also need to pick the right ones. Look for keywords that
+                    have:</p>
+
+                <ul>
+                    <li><strong>Decent search volume:</strong> At least 100-1,000 monthly searches for beginners</li>
+                    <li><strong>Low to medium competition:</strong> Easier to rank for new sites</li>
+                    <li><strong>Clear search intent:</strong> You understand what the searcher wants</li>
+                    <li><strong>Relevance to your niche:</strong> Related to your <a
+                            href="/content-seo/seo-friendly-content.html">content</a> and audience</li>
+                </ul>
+
+                <p>Read our complete <a href="/seo-basics/keyword-research.html">keyword research guide</a> for a
+                    step-by-step process.</p>
+
+                <div class="tip-box">
+                    <strong>Tip:</strong> Use multiple tools together for the best results. Start with Google
+                    Autocomplete for quick ideas, validate search volume with Keyword Planner, check trends with Google
+                    Trends, and find questions with AnswerThePublic. No single tool gives you the complete picture.
+                </div>
+
+                <div class="image-placeholder">Image: Keyword Research Workflow</div>
+                <p class="ai-prompt">AI IMAGE PROMPT: a flat illustration showing a workflow connecting multiple keyword
+                    research tools in sequence, data flowing from one tool to the next, combined research approach
+                    concept, clean white background, colorful tool icons connected by arrows</p>
+
+                <div class="summary-box">
+                    <h2>Summary</h2>
+                    <p>Start with free tools: Google Keyword Planner, Search Console, AnswerThePublic, Google Trends,
+                        Ubersuggest, and Google Autocomplete. Combine them for a complete keyword research workflow
+                        without spending a penny.</p>
+                    <p><strong>Next steps:</strong></p>
+                    <ul>
+                        <li>Follow our <a href="/seo-basics/keyword-research.html">Keyword Research Step by Step</a>
+                            guide</li>
+                        <li>Set up <a href="/seo-tools/google-search-console.html">Google Search Console</a></li>
+                        <li>Browse all <a href="/seo-tools/seo-tools-beginners.html">SEO Tools for Beginners</a></li>
+                    </ul>
+                </div>
+
+                <div class="related-posts">
+                    <h2>Related Articles</h2>
+                    <ul>
+                        <li><a href="/seo-basics/keyword-research.html">Keyword Research Step by Step</a></li>
+                        <li><a href="/seo-tools/google-search-console.html">Google Search Console Guide</a></li>
+                        <li><a href="/seo-tools/seo-tools-beginners.html">SEO Tools Beginners Should Use</a></li>
+                        <li><a href="/content-seo/content-strategy.html">Content Strategy for SEO</a></li>
+                    </ul>
+                </div>
+
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-col">
+                <h4>SimpleSEO</h4>
+                <p style="font-size:.9rem;line-height:1.6">Learn SEO the simple way.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Categories</h4>
+                <ul>
+                    <li><a href="/seo-basics/">SEO Basics</a></li>
+                    <li><a href="/on-page-seo/">On-Page SEO</a></li>
+                    <li><a href="/technical-seo/">Technical SEO</a></li>
+                    <li><a href="/off-page-seo/">Off-Page SEO</a></li>
+                    <li><a href="/content-seo/">Content SEO</a></li>
+                    <li><a href="/seo-tools/">SEO Tools</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="/about.html">About</a></li>
+                    <li><a href="/contact.html">Contact</a></li>
+                    <li><a href="/privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="/terms-and-conditions.html">Terms and Conditions</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 SimpleSEO Blog. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+
+</html>

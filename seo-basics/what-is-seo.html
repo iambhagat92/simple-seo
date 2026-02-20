@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What is SEO and How Search Engines Work - SimpleSEO</title>
+    <meta name="description"
+        content="Learn what SEO means and how search engines like Google crawl, index, and rank web pages. A beginner-friendly guide to understanding SEO fundamentals.">
+    <link rel="canonical" href="https://simpleseo.blog/seo-basics/what-is-seo.html">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: #1a1a2e;
+            line-height: 1.8;
+            background: #f8f9fa
+        }
+
+        a {
+            color: #e94560;
+            text-decoration: none
+        }
+
+        a:hover {
+            color: #c73550
+        }
+
+        .site-header {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            color: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, .15)
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #fff
+        }
+
+        .logo span {
+            color: #e94560
+        }
+
+        .nav-toggle {
+            display: none;
+            background: 0 0;
+            border: 0;
+            color: #fff;
+            font-size: 1.5rem;
+            cursor: pointer
+        }
+
+        .main-nav ul {
+            list-style: none;
+            display: flex;
+            gap: 8px
+        }
+
+        .main-nav a {
+            color: rgba(255, 255, 255, .85);
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-size: .9rem;
+            font-weight: 500
+        }
+
+        .main-nav a:hover,
+        .main-nav a.active {
+            color: #fff;
+            background: rgba(233, 69, 96, .2)
+        }
+
+        .post-hero {
+            background: linear-gradient(135deg, #1a1a2e, #16213e 50%, #0f3460);
+            color: #fff;
+            padding: 60px 20px;
+            text-align: center
+        }
+
+        .post-hero .breadcrumb {
+            font-size: .85rem;
+            color: rgba(255, 255, 255, .6);
+            margin-bottom: 16px
+        }
+
+        .post-hero .breadcrumb a {
+            color: rgba(255, 255, 255, .7)
+        }
+
+        .post-hero .breadcrumb a:hover {
+            color: #e94560
+        }
+
+        .post-hero h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.3
+        }
+
+        .post-hero .post-meta {
+            color: rgba(255, 255, 255, .6);
+            font-size: .9rem
+        }
+
+        .container {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 0 20px
+        }
+
+        .article-body {
+            padding: 50px 0
+        }
+
+        .article-body h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 40px 0 16px;
+            color: #1a1a2e
+        }
+
+        .article-body h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin: 28px 0 12px
+        }
+
+        .article-body p {
+            color: #444;
+            margin-bottom: 16px;
+            font-size: 1.02rem
+        }
+
+        .article-body ul,
+        .article-body ol {
+            margin: 16px 0;
+            padding-left: 24px;
+            color: #444
+        }
+
+        .article-body li {
+            margin-bottom: 8px
+        }
+
+        .image-placeholder {
+            background: linear-gradient(135deg, #e9ecef, #dee2e6);
+            border: 2px dashed #adb5bd;
+            border-radius: 12px;
+            padding: 60px 20px;
+            text-align: center;
+            color: #6c757d;
+            font-weight: 600;
+            margin: 28px 0 8px;
+            font-size: .95rem
+        }
+
+        .ai-prompt {
+            background: #f0f0f5;
+            border-left: 4px solid #e94560;
+            padding: 12px 16px;
+            font-size: .82rem;
+            color: #6c757d;
+            margin-bottom: 28px;
+            border-radius: 0 8px 8px 0
+        }
+
+        .tip-box {
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+            border-left: 4px solid #4caf50;
+            padding: 16px 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 24px 0
+        }
+
+        .tip-box strong {
+            color: #2e7d32
+        }
+
+        .summary-box {
+            background: #fff;
+            border: 2px solid #e94560;
+            border-radius: 12px;
+            padding: 28px;
+            margin: 40px 0
+        }
+
+        .summary-box h2 {
+            margin-top: 0;
+            color: #e94560
+        }
+
+        .related-posts {
+            background: #fff;
+            border-radius: 12px;
+            padding: 32px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, .06);
+            border: 1px solid #eee;
+            margin: 40px 0
+        }
+
+        .related-posts h2 {
+            margin-top: 0
+        }
+
+        .related-posts ul {
+            list-style: none;
+            padding: 0
+        }
+
+        .related-posts li {
+            margin-bottom: 12px;
+            padding-left: 20px;
+            position: relative
+        }
+
+        .related-posts li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #e94560;
+            font-weight: 700
+        }
+
+        .site-footer {
+            background: #1a1a2e;
+            color: rgba(255, 255, 255, .7);
+            padding: 40px 20px;
+            margin-top: 60px
+        }
+
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px
+        }
+
+        .footer-col h4 {
+            color: #fff;
+            font-size: 1rem;
+            margin-bottom: 16px;
+            font-weight: 600
+        }
+
+        .footer-col ul {
+            list-style: none
+        }
+
+        .footer-col li {
+            margin-bottom: 8px
+        }
+
+        .footer-col a {
+            color: rgba(255, 255, 255, .6);
+            font-size: .9rem
+        }
+
+        .footer-col a:hover {
+            color: #e94560
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 30px auto 0;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, .1);
+            text-align: center;
+            font-size: .85rem
+        }
+
+        @media(max-width:768px) {
+            .nav-toggle {
+                display: block
+            }
+
+            .main-nav {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background: #1a1a2e;
+                padding: 20px
+            }
+
+            .main-nav.active {
+                display: block
+            }
+
+            .main-nav ul {
+                flex-direction: column;
+                gap: 4px
+            }
+
+            .main-nav a {
+                display: block;
+                padding: 10px 14px
+            }
+
+            .post-hero h1 {
+                font-size: 1.7rem
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="header-inner"><a href="/" class="logo">Simple<span>SEO</span></a><button class="nav-toggle"
+                onclick="document.querySelector('.main-nav').classList.toggle('active')"
+                aria-label="Toggle menu">☰</button>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/seo-basics/" class="active">SEO Basics</a></li>
+                    <li><a href="/on-page-seo/">On-Page SEO</a></li>
+                    <li><a href="/technical-seo/">Technical SEO</a></li>
+                    <li><a href="/off-page-seo/">Off-Page SEO</a></li>
+                    <li><a href="/content-seo/">Content SEO</a></li>
+                    <li><a href="/seo-tools/">SEO Tools</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="post-hero">
+        <div class="breadcrumb"><a href="/">Home</a> / <a href="/seo-basics/">SEO Basics</a> / What is SEO</div>
+        <h1>What is SEO and How Search Engines Work</h1>
+        <p class="post-meta">SEO Basics · 10 min read</p>
+    </section>
+
+    <main>
+        <article class="article-body">
+            <div class="container">
+
+                <div class="image-placeholder">Feature Image Here</div>
+                <p class="ai-prompt">AI IMAGE PROMPT: a flat illustration showing a magnifying glass over a website with
+                    Google search results in the background, SEO concept, clean white background, modern minimal style,
+                    blue and red accent colors</p>
+
+                <p>SEO stands for Search Engine Optimization. It is the process of making your website easier to find on
+                    search engines like Google.</p>
+
+                <p>When someone types a question into Google, the search engine shows a list of results. SEO helps your
+                    website appear higher on that list.</p>
+
+                <p>The higher you rank, the more people click on your link. More clicks mean more visitors. More
+                    visitors mean more customers, readers, or subscribers.</p>
+
+                <h2>Why SEO Matters</h2>
+
+                <p>Think about how you use the internet. When you need an answer, you go to Google. You type a question.
+                    You click one of the first few results.</p>
+
+                <p>Most people never scroll past the first page. If your website is on page two, almost no one will find
+                    it.</p>
+
+                <p>That is why SEO is so important. It puts your website in front of people who are already looking for
+                    what you offer.</p>
+
+                <div class="image-placeholder">Image: SEO Traffic Growth Chart</div>
+                <p class="ai-prompt">AI IMAGE PROMPT: a flat illustration showing a rising bar chart with website
+                    traffic growth, an arrow pointing up, SEO analytics concept, clean background, green and blue
+                    colors, modern flat design style</p>
+
+                <h2>How Search Engines Work</h2>
+
+                <p>Search engines do three main things: crawl, index, and rank. Understanding these steps is the
+                    foundation of SEO.</p>
+
+                <h3>Step 1: Crawling</h3>
+
+                <p>Google sends out small programs called crawlers or spiders. These bots visit web pages and follow
+                    links from one page to another.</p>
+
+                <p>Think of it like a librarian walking through a giant library, picking up every book and reading the
+                    cover. The crawler reads your page and follows every link it finds.</p>
+
+                <p>If your page has no links pointing to it, crawlers may never find it. That is why <a
+                        href="/on-page-seo/internal-linking.html">internal linking</a> is so important.</p>
+
+                <h3>Step 2: Indexing</h3>
+
+                <p>After crawling, Google stores a copy of your page in its index. Think of the index as Google's
+                    massive database of all web pages it has found.</p>
+
+                <p>If your page is not indexed, it will not show up in search results. You can check if your pages are
+                    indexed using <a href="/seo-tools/google-search-console.html">Google Search Console</a>.</p>
+
+                <div class="image-placeholder">Image: Crawling and Indexing Process</div>
+                <p class="ai-prompt">AI IMAGE PROMPT: a flat illustration showing a robot spider crawling through web
+                    pages connected by lines, collecting data into a database, SEO crawling concept, clean background,
+                    navy blue and orange colors</p>
+
+                <h3>Step 3: Ranking</h3>
+
+                <p>When someone searches for something, Google looks through its index and picks the best results. It
+                    ranks them from most relevant to least relevant.</p>
+
+                <p>Google uses hundreds of factors to decide rankings. The most important ones include:</p>
+
+                <ul>
+                    <li><strong>Relevance</strong> — Does your page match what the person searched for?</li>
+                    <li><strong>Quality</strong> — Is your content helpful and well-written?</li>
+                    <li><strong>Authority</strong> — Do other websites link to your page? Learn more in our <a
+                            href="/off-page-seo/backlinks-explained.html">backlinks guide</a>.</li>
+                    <li><strong>User experience</strong> — Is your site fast and easy to use?</li>
+                </ul>
+
+                <h2>The Main Types of SEO</h2>
+
+                <p>SEO is not just one thing. It is divided into several areas. Here is a quick overview:</p>
+
+                <p><strong>On-Page SEO:</strong> Optimizing the content on your pages. This includes <a
+                        href="/on-page-seo/title-tags-meta-descriptions.html">title tags, meta descriptions</a>,
+                    headings, and keyword usage. Read our <a href="/on-page-seo/on-page-seo-checklist.html">on-page SEO
+                        checklist</a> for details.</p>
+
+                <p><strong>Technical SEO:</strong> Making sure search engines can crawl and index your site properly.
+                    This covers speed, <a href="/technical-seo/xml-sitemap-robots-txt.html">sitemaps</a>, and mobile
+                    friendliness.</p>
+
+                <p><strong>Off-Page SEO:</strong> Building authority through backlinks and external signals. Learn the
+                    basics in our <a href="/off-page-seo/backlinks-explained.html">backlinks explained</a> guide.</p>
+
+                <p><strong>Content SEO:</strong> Creating valuable content that answers questions. See our guide on <a
+                        href="/content-seo/seo-friendly-content.html">writing SEO friendly content</a>.</p>
+
+                <div class="image-placeholder">Image: Types of SEO Diagram</div>
+                <p class="ai-prompt">AI IMAGE PROMPT: a flat illustration showing four connected circles labeled On-Page
+                    SEO, Technical SEO, Off-Page SEO, and Content SEO with icons for each, central SEO text, clean white
+                    background, colorful modern design</p>
+
+                <h2>A Simple SEO Example</h2>
+
+                <p>Let us say you run a bakery in Austin, Texas. You want people searching "best bakery in Austin" to
+                    find your website.</p>
+
+                <p>Here is what you would do:</p>
+
+                <ol>
+                    <li>Create a page about your bakery with the phrase "best bakery in Austin" in the title and
+                        content.</li>
+                    <li>Make sure your site loads fast and works on phones.</li>
+                    <li>Get other local websites to link to your bakery page.</li>
+                    <li>Write blog posts about baking tips to attract more visitors.</li>
+                </ol>
+
+                <p>That is SEO in action. Simple steps that add up over time.</p>
+
+                <div class="tip-box">
+                    <strong>Tip:</strong> SEO is not instant. It takes time to see results. Most sites start seeing
+                    improvements in 3 to 6 months. Be patient and stay consistent.
+                </div>
+
+                <div class="image-placeholder">Image: SEO Timeline</div>
+                <p class="ai-prompt">AI IMAGE PROMPT: a flat illustration showing a timeline from month 1 to month 6
+                    with growth milestones for SEO progress, seedling growing into a tree metaphor, clean background,
+                    green and blue colors, modern flat style</p>
+
+                <h2>Common SEO Mistakes Beginners Make</h2>
+
+                <p>Here are mistakes to avoid when starting out:</p>
+
+                <ul>
+                    <li><strong>Ignoring keyword research:</strong> Writing content without knowing what people search
+                        for. Learn how to do it properly in our <a href="/seo-basics/keyword-research.html">keyword
+                            research guide</a>.</li>
+                    <li><strong>Stuffing keywords:</strong> Repeating the same word too many times. Search engines
+                        penalize this.</li>
+                    <li><strong>Forgetting mobile users:</strong> More than half of searches happen on phones. Your site
+                        must work well on mobile.</li>
+                    <li><strong>No internal links:</strong> Pages need to link to each other. Read about <a
+                            href="/on-page-seo/internal-linking.html">internal linking best practices</a>.</li>
+                </ul>
+
+                <div class="summary-box">
+                    <h2>Summary</h2>
+                    <p>SEO is about making your website easier to find on search engines. Google crawls, indexes, and
+                        ranks pages based on relevance, quality, and authority.</p>
+                    <p>There are four main areas: on-page, technical, off-page, and content SEO. Start with the basics
+                        and build from there.</p>
+                    <p><strong>Next steps:</strong></p>
+                    <ul>
+                        <li>Learn <a href="/seo-basics/keyword-research.html">Keyword Research Step by Step</a></li>
+                        <li>Read the <a href="/on-page-seo/on-page-seo-checklist.html">On-Page SEO Checklist</a></li>
+                        <li>Understand <a href="/seo-basics/how-google-rankings-work.html">How Google Rankings Work</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="related-posts">
+                    <h2>Related Articles</h2>
+                    <ul>
+                        <li><a href="/seo-basics/keyword-research.html">Keyword Research Step by Step</a></li>
+                        <li><a href="/seo-basics/how-google-rankings-work.html">How Google Rankings Work</a></li>
+                        <li><a href="/on-page-seo/on-page-seo-checklist.html">On-Page SEO Checklist for Beginners</a>
+                        </li>
+                        <li><a href="/technical-seo/technical-seo-basics.html">Technical SEO Basics for Beginners</a>
+                        </li>
+                        <li><a href="/seo-tools/seo-tools-beginners.html">SEO Tools Beginners Should Use</a></li>
+                    </ul>
+                </div>
+
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-col">
+                <h4>SimpleSEO</h4>
+                <p style="font-size:.9rem;line-height:1.6">Learn SEO the simple way. Free guides and checklists.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Categories</h4>
+                <ul>
+                    <li><a href="/seo-basics/">SEO Basics</a></li>
+                    <li><a href="/on-page-seo/">On-Page SEO</a></li>
+                    <li><a href="/technical-seo/">Technical SEO</a></li>
+                    <li><a href="/off-page-seo/">Off-Page SEO</a></li>
+                    <li><a href="/content-seo/">Content SEO</a></li>
+                    <li><a href="/seo-tools/">SEO Tools</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="/about.html">About</a></li>
+                    <li><a href="/contact.html">Contact</a></li>
+                    <li><a href="/privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="/terms-and-conditions.html">Terms and Conditions</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 SimpleSEO Blog. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+
+</html>

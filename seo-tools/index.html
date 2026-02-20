@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEO Tools - Best Free and Paid Tools for Search Optimization</title>
+    <meta name="description"
+        content="Discover the best SEO tools for beginners and pros. From Google Search Console to keyword research tools, find what you need to improve rankings.">
+    <link rel="canonical" href="https://simpleseo.blog/seo-tools/">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: #1a1a2e;
+            line-height: 1.7;
+            background: #f8f9fa
+        }
+
+        a {
+            color: #e94560;
+            text-decoration: none
+        }
+
+        a:hover {
+            color: #c73550
+        }
+
+        .site-header {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            color: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, .15)
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #fff
+        }
+
+        .logo span {
+            color: #e94560
+        }
+
+        .nav-toggle {
+            display: none;
+            background: 0 0;
+            border: 0;
+            color: #fff;
+            font-size: 1.5rem;
+            cursor: pointer
+        }
+
+        .main-nav ul {
+            list-style: none;
+            display: flex;
+            gap: 8px
+        }
+
+        .main-nav a {
+            color: rgba(255, 255, 255, .85);
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-size: .9rem;
+            font-weight: 500
+        }
+
+        .main-nav a:hover,
+        .main-nav a.active {
+            color: #fff;
+            background: rgba(233, 69, 96, .2)
+        }
+
+        .page-hero {
+            background: linear-gradient(135deg, #1a1a2e, #16213e 50%, #0f3460);
+            color: #fff;
+            padding: 60px 20px;
+            text-align: center
+        }
+
+        .page-hero h1 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            margin-bottom: 12px
+        }
+
+        .page-hero p {
+            color: rgba(255, 255, 255, .8);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px
+        }
+
+        .section {
+            padding: 60px 0
+        }
+
+        .post-list {
+            display: flex;
+            flex-direction: column;
+            gap: 24px
+        }
+
+        .post-item {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, .06);
+            border: 1px solid #eee;
+            display: flex;
+            transition: transform .2s, box-shadow .2s
+        }
+
+        .post-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, .1)
+        }
+
+        .post-thumb {
+            background: linear-gradient(135deg, #16213e, #e94560);
+            min-width: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: 600;
+            font-size: .85rem;
+            padding: 20px;
+            text-align: center
+        }
+
+        .post-info {
+            padding: 28px
+        }
+
+        .post-info h2 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            line-height: 1.4
+        }
+
+        .post-info h2 a {
+            color: #1a1a2e
+        }
+
+        .post-info h2 a:hover {
+            color: #e94560
+        }
+
+        .post-info p {
+            color: #6c757d;
+            font-size: .9rem;
+            margin-bottom: 12px
+        }
+
+        .read-more {
+            font-weight: 600;
+            font-size: .9rem
+        }
+
+        .intro-text {
+            background: #fff;
+            border-radius: 12px;
+            padding: 32px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, .06);
+            border: 1px solid #eee;
+            margin-bottom: 40px
+        }
+
+        .intro-text p {
+            color: #444;
+            margin-bottom: 12px
+        }
+
+        .intro-text p:last-child {
+            margin-bottom: 0
+        }
+
+        .site-footer {
+            background: #1a1a2e;
+            color: rgba(255, 255, 255, .7);
+            padding: 40px 20px;
+            margin-top: 60px
+        }
+
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px
+        }
+
+        .footer-col h4 {
+            color: #fff;
+            font-size: 1rem;
+            margin-bottom: 16px;
+            font-weight: 600
+        }
+
+        .footer-col ul {
+            list-style: none
+        }
+
+        .footer-col li {
+            margin-bottom: 8px
+        }
+
+        .footer-col a {
+            color: rgba(255, 255, 255, .6);
+            font-size: .9rem
+        }
+
+        .footer-col a:hover {
+            color: #e94560
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 30px auto 0;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, .1);
+            text-align: center;
+            font-size: .85rem
+        }
+
+        @media(max-width:768px) {
+            .nav-toggle {
+                display: block
+            }
+
+            .main-nav {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background: #1a1a2e;
+                padding: 20px
+            }
+
+            .main-nav.active {
+                display: block
+            }
+
+            .main-nav ul {
+                flex-direction: column;
+                gap: 4px
+            }
+
+            .main-nav a {
+                display: block;
+                padding: 10px 14px
+            }
+
+            .page-hero h1 {
+                font-size: 1.8rem
+            }
+
+            .post-item {
+                flex-direction: column
+            }
+
+            .post-thumb {
+                min-width: auto;
+                min-height: 120px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="header-inner"><a href="/" class="logo">Simple<span>SEO</span></a><button class="nav-toggle"
+                onclick="document.querySelector('.main-nav').classList.toggle('active')"
+                aria-label="Toggle menu">☰</button>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/seo-basics/">SEO Basics</a></li>
+                    <li><a href="/on-page-seo/">On-Page SEO</a></li>
+                    <li><a href="/technical-seo/">Technical SEO</a></li>
+                    <li><a href="/off-page-seo/">Off-Page SEO</a></li>
+                    <li><a href="/content-seo/">Content SEO</a></li>
+                    <li><a href="/seo-tools/" class="active">SEO Tools</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <section class="page-hero">
+        <h1>SEO Tools</h1>
+        <p>The best tools to research keywords, track rankings, and fix SEO issues.</p>
+    </section>
+    <main>
+        <section class="section">
+            <div class="container">
+                <div class="intro-text">
+                    <p>SEO tools make your work faster and easier. They help you find keywords, analyze competitors,
+                        track rankings, and discover technical issues on your site.</p>
+                    <p>You do not need expensive tools to start. Many of the best tools like <a
+                            href="/seo-tools/google-search-console.html">Google Search Console</a> are completely free.
+                        Start with the free ones and upgrade as your site grows.</p>
+                </div>
+                <div class="post-list">
+                    <article class="post-item">
+                        <div class="post-thumb">Beginner Tools</div>
+                        <div class="post-info">
+                            <h2><a href="/seo-tools/seo-tools-beginners.html">SEO Tools Beginners Should Use</a></h2>
+                            <p>A curated list of the best SEO tools for beginners. Free and paid options for keyword
+                                research, site audits, and rank tracking.</p><a
+                                href="/seo-tools/seo-tools-beginners.html" class="read-more">Read Guide →</a>
+                        </div>
+                    </article>
+                    <article class="post-item">
+                        <div class="post-thumb">Search Console</div>
+                        <div class="post-info">
+                            <h2><a href="/seo-tools/google-search-console.html">Google Search Console Guide</a></h2>
+                            <p>Learn how to set up and use Google Search Console to monitor your site's search
+                                performance, fix errors, and improve rankings.</p><a
+                                href="/seo-tools/google-search-console.html" class="read-more">Read Guide →</a>
+                        </div>
+                    </article>
+                    <article class="post-item">
+                        <div class="post-thumb">Keyword Tools</div>
+                        <div class="post-info">
+                            <h2><a href="/seo-tools/free-keyword-research-tools.html">Free Keyword Research Tools</a>
+                            </h2>
+                            <p>Find the best free tools for keyword research. Discover search volume, competition, and
+                                related keywords without spending a dime.</p><a
+                                href="/seo-tools/free-keyword-research-tools.html" class="read-more">Read Guide →</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-col">
+                <h4>SimpleSEO</h4>
+                <p style="font-size:.9rem;line-height:1.6">Learn SEO the simple way. Free guides and checklists.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Categories</h4>
+                <ul>
+                    <li><a href="/seo-basics/">SEO Basics</a></li>
+                    <li><a href="/on-page-seo/">On-Page SEO</a></li>
+                    <li><a href="/technical-seo/">Technical SEO</a></li>
+                    <li><a href="/off-page-seo/">Off-Page SEO</a></li>
+                    <li><a href="/content-seo/">Content SEO</a></li>
+                    <li><a href="/seo-tools/">SEO Tools</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="/about.html">About</a></li>
+                    <li><a href="/contact.html">Contact</a></li>
+                    <li><a href="/privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="/terms-and-conditions.html">Terms and Conditions</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 SimpleSEO Blog. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+
+</html>

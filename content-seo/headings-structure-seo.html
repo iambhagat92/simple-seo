@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Using Headings and Structure for SEO - SimpleSEO</title>
+    <meta name="description"
+        content="Learn how to use headings H1 to H6 and content structure to improve your SEO. Organize your content for both readers and search engines.">
+    <link rel="canonical" href="https://simpleseo.blog/content-seo/headings-structure-seo.html">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: #1a1a2e;
+            line-height: 1.8;
+            background: #f8f9fa
+        }
+
+        a {
+            color: #e94560;
+            text-decoration: none
+        }
+
+        a:hover {
+            color: #c73550
+        }
+
+        .site-header {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            color: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, .15)
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #fff
+        }
+
+        .logo span {
+            color: #e94560
+        }
+
+        .nav-toggle {
+            display: none;
+            background: 0 0;
+            border: 0;
+            color: #fff;
+            font-size: 1.5rem;
+            cursor: pointer
+        }
+
+        .main-nav ul {
+            list-style: none;
+            display: flex;
+            gap: 8px
+        }
+
+        .main-nav a {
+            color: rgba(255, 255, 255, .85);
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-size: .9rem;
+            font-weight: 500
+        }
+
+        .main-nav a:hover,
+        .main-nav a.active {
+            color: #fff;
+            background: rgba(233, 69, 96, .2)
+        }
+
+        .post-hero {
+            background: linear-gradient(135deg, #1a1a2e, #16213e 50%, #0f3460);
+            color: #fff;
+            padding: 60px 20px;
+            text-align: center
+        }
+
+        .post-hero .breadcrumb {
+            font-size: .85rem;
+            color: rgba(255, 255, 255, .6);
+            margin-bottom: 16px
+        }
+
+        .post-hero .breadcrumb a {
+            color: rgba(255, 255, 255, .7)
+        }
+
+        .post-hero h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.3
+        }
+
+        .post-hero .post-meta {
+            color: rgba(255, 255, 255, .6);
+            font-size: .9rem
+        }
+
+        .container {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 0 20px
+        }
+
+        .article-body {
+            padding: 50px 0
+        }
+
+        .article-body h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 40px 0 16px
+        }
+
+        .article-body h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin: 28px 0 12px
+        }
+
+        .article-body p {
+            color: #444;
+            margin-bottom: 16px;
+            font-size: 1.02rem
+        }
+
+        .article-body ul,
+        .article-body ol {
+            margin: 16px 0;
+            padding-left: 24px;
+            color: #444
+        }
+
+        .article-body li {
+            margin-bottom: 8px
+        }
+
+        .image-placeholder {
+            background: linear-gradient(135deg, #e9ecef, #dee2e6);
+            border: 2px dashed #adb5bd;
+            border-radius: 12px;
+            padding: 60px 20px;
+            text-align: center;
+            color: #6c757d;
+            font-weight: 600;
+            margin: 28px 0 8px
+        }
+
+        .ai-prompt {
+            background: #f0f0f5;
+            border-left: 4px solid #e94560;
+            padding: 12px 16px;
+            font-size: .82rem;
+            color: #6c757d;
+            margin-bottom: 28px;
+            border-radius: 0 8px 8px 0
+        }
+
+        .heading-demo {
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 20px 0;
+            font-family: 'Inter', sans-serif
+        }
+
+        .heading-demo .h1-demo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+            color: #1a1a2e
+        }
+
+        .heading-demo .h2-demo {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin: 12px 0 6px 16px;
+            color: #333
+        }
+
+        .heading-demo .h3-demo {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin: 8px 0 4px 32px;
+            color: #555
+        }
+
+        .heading-demo .content-demo {
+            font-size: .85rem;
+            color: #888;
+            margin-left: 32px;
+            margin-bottom: 4px
+        }
+
+        .tip-box {
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+            border-left: 4px solid #4caf50;
+            padding: 16px 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 24px 0
+        }
+
+        .tip-box strong {
+            color: #2e7d32
+        }
+
+        .summary-box {
+            background: #fff;
+            border: 2px solid #e94560;
+            border-radius: 12px;
+            padding: 28px;
+            margin: 40px 0
+        }
+
+        .summary-box h2 {
+            margin-top: 0;
+            color: #e94560
+        }
+
+        .related-posts {
+            background: #fff;
+            border-radius: 12px;
+            padding: 32px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, .06);
+            border: 1px solid #eee;
+            margin: 40px 0
+        }
+
+        .related-posts h2 {
+            margin-top: 0
+        }
+
+        .related-posts ul {
+            list-style: none;
+            padding: 0
+        }
+
+        .related-posts li {
+            margin-bottom: 12px;
+            padding-left: 20px;
+            position: relative
+        }
+
+        .related-posts li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #e94560;
+            font-weight: 700
+        }
+
+        .site-footer {
+            background: #1a1a2e;
+            color: rgba(255, 255, 255, .7);
+            padding: 40px 20px;
+            margin-top: 60px
+        }
+
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px
+        }
+
+        .footer-col h4 {
+            color: #fff;
+            margin-bottom: 16px;
+            font-weight: 600
+        }
+
+        .footer-col ul {
+            list-style: none
+        }
+
+        .footer-col li {
+            margin-bottom: 8px
+        }
+
+        .footer-col a {
+            color: rgba(255, 255, 255, .6);
+            font-size: .9rem
+        }
+
+        .footer-col a:hover {
+            color: #e94560
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 30px auto 0;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, .1);
+            text-align: center;
+            font-size: .85rem
+        }
+
+        @media(max-width:768px) {
+            .nav-toggle {
+                display: block
+            }
+
+            .main-nav {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background: #1a1a2e;
+                padding: 20px
+            }
+
+            .main-nav.active {
+                display: block
+            }
+
+            .main-nav ul {
+                flex-direction: column;
+                gap: 4px
+            }
+
+            .main-nav a {
+                display: block;
+                padding: 10px 14px
+            }
+
+            .post-hero h1 {
+                font-size: 1.7rem
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="header-inner"><a href="/" class="logo">Simple<span>SEO</span></a><button class="nav-toggle"
+                onclick="document.querySelector('.main-nav').classList.toggle('active')"
+                aria-label="Toggle menu">☰</button>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/seo-basics/">SEO Basics</a></li>
+                    <li><a href="/on-page-seo/">On-Page SEO</a></li>
+                    <li><a href="/technical-seo/">Technical SEO</a></li>
+                    <li><a href="/off-page-seo/">Off-Page SEO</a></li>
+                    <li><a href="/content-seo/" class="active">Content SEO</a></li>
+                    <li><a href="/seo-tools/">SEO Tools</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="post-hero">
+        <div class="breadcrumb"><a href="/">Home</a> / <a href="/content-seo/">Content SEO</a> / Headings & Structure
+        </div>
+        <h1>Using Headings and Structure for SEO</h1>
+        <p class="post-meta">Content SEO · 8 min read</p>
+    </section>
+
+    <main>
+        <article class="article-body">
+            <div class="container">
+
+                <div class="image-placeholder">Feature Image Here</div>
+                <p class="ai-prompt">AI IMAGE PROMPT: a flat illustration showing a document with a clear hierarchy of
+                    H1 H2 H3 headings organized like a table of contents, with content blocks under each heading, clean
+                    document structure concept, white background, blue and orange hierarchy colors</p>
+
+                <p>Headings organize your content into clear sections. They help readers scan the page and help search
+                    engines understand your content structure.</p>
+
+                <p>Using headings correctly is a simple way to improve both your <a
+                        href="/seo-basics/what-is-seo.html">SEO</a> and user experience. Here is how to do it right.</p>
+
+                <h2>What Are Headings in HTML?</h2>
+
+                <p>HTML has six heading levels: H1 through H6. H1 is the most important, H6 is the least.</p>
+
+                <p>Think of them like a book outline:</p>
+
+                <div class="heading-demo">
+                    <div class="h1-demo">H1: How to Bake Bread (Main title)</div>
+                    <div class="h2-demo">H2: Ingredients You Need</div>
+                    <div class="content-demo">Paragraph content...</div>
+                    <div class="h2-demo">H2: Step-by-Step Instructions</div>
+                    <div class="h3-demo">H3: Mixing the Dough</div>
+                    <div class="content-demo">Paragraph content...</div>
+                    <div class="h3-demo">H3: Letting It Rise</div>
+                    <div class="content-demo">Paragraph content...</div>
+                    <div class="h2-demo">H2: Common Mistakes</div>
+                    <div class="content-demo">Paragraph content...</div>
+                </div>
+
+                <p>This clear structure makes content easy to follow for both readers and search engines.</p>
+
+                <h2>Why Headings Matter for SEO</h2>
+
+                <p>Google uses headings to understand what your page is about. Headings signal the main topics and
+                    subtopics covered.</p>
+
+                <p>Well-structured content with clear headings has several SEO benefits:</p>
+                <ul>
+                    <li><strong>Better understanding:</strong> Google can parse your content more accurately</li>
+                    <li><strong>Featured snippets:</strong> Google often pulls answers from well-structured sections
+                    </li>
+                    <li><strong>Improved readability:</strong> Readers stay longer, reducing bounce rate</li>
+                    <li><strong>Accessibility:</strong> Screen readers use headings for navigation</li>
+                </ul>
+
+                <p>This directly influences <a href="/seo-basics/how-google-rankings-work.html">how Google ranks your
+                        content</a>.</p>
+
+                <div class="image-placeholder">Image: Google Reading Headings</div>
+                <p class="ai-prompt">AI IMAGE PROMPT: a flat illustration showing Google's crawler analyzing heading
+                    tags on a webpage, extracting topics from H1 H2 H3 tags, search engine content understanding
+                    concept, clean white background, blue and green highlight colors</p>
+
+                <h2>Heading Best Practices</h2>
+
+                <h3>Use One H1 Per Page</h3>
+
+                <p>Every page should have exactly one H1 tag. It should be the main title of your content and include
+                    your primary keyword.</p>
+
+                <p>Think of H1 as the title of a book. You would not put two titles on one book. Make sure your H1
+                    matches your <a href="/on-page-seo/title-tags-meta-descriptions.html">title tag</a> closely.</p>
+
+                <h3>Follow a Logical Hierarchy</h3>
+
+                <p>Do not skip heading levels. An H3 should always come under an H2, not directly under an H1. This
+                    creates a clear content outline.</p>
+
+                <p>Bad: H1 → H3 → H2</p>
+                <p>Good: H1 → H2 → H3</p>
+
+                <h3>Include Keywords Naturally</h3>
+
+                <p>Use your primary keyword in your H1 and 1-2 H2 tags. Use related keywords in other headings. But keep
+                    it natural — never force a keyword into a heading.</p>
+
+                <p>Good: "How to Do <a href="/seo-basics/keyword-research.html">Keyword Research</a> in 7 Steps"</p>
+                <p>Bad: "Keyword Research Keyword Research Tips Keywords Guide"</p>
+
+                <h3>Make Headings Descriptive</h3>
+
+                <p>Each heading should tell the reader exactly what that section covers. Vague headings like "More
+                    Information" or "Details" waste an opportunity.</p>
+
+                <p>Descriptive headings help readers decide whether to read a section and help Google understand your
+                    content.</p>
+
+                <div class="image-placeholder">Image: Good vs Bad Headings</div>
+                <p class="ai-prompt">AI IMAGE PROMPT: a flat illustration showing a side-by-side comparison of vague
+                    unhelpful headings versus specific descriptive headings, with red X on bad examples and green
+                    checkmark on good examples, clean white background, modern flat style</p>
+
+                <h3>Use Headings to Break Up Long Content</h3>
+
+                <p>Add a new H2 heading every 200-300 words. This keeps content scannable and prevents overwhelming
+                    walls of text.</p>
+
+                <p>Most successful blog posts have 5-10 H2 sections. Each section should cover one clear subtopic.</p>
+
+                <h2>Content Structure Beyond Headings</h2>
+
+                <p>Headings are just part of good structure. Also consider:</p>
+
+                <ul>
+                    <li><strong>Short paragraphs:</strong> 2-3 sentences maximum</li>
+                    <li><strong>Bullet points and lists:</strong> Perfect for steps, features, or tips</li>
+                    <li><strong>Bold key phrases:</strong> Helps readers scan important points</li>
+                    <li><strong>Images and visuals:</strong> Break up text and illustrate concepts</li>
+                    <li><strong>Table of contents:</strong> For longer articles (1,500+ words)</li>
+                </ul>
+
+                <p>Combine these elements with your <a href="/on-page-seo/on-page-seo-checklist.html">on-page SEO
+                        checklist</a> for best results.</p>
+
+                <div class="image-placeholder">Image: Content Structure Elements</div>
+                <p class="ai-prompt">AI IMAGE PROMPT: a flat illustration showing a well-structured blog post with
+                    labeled elements including headings, short paragraphs, bullet lists, images, and bold text, content
+                    formatting guide, clean white background, colorful labels</p>
+
+                <div class="tip-box">
+                    <strong>Tip:</strong> Before writing, create an outline using headings. Plan your H1, H2s, and H3s
+                    first. This gives you a clear roadmap and ensures logical flow. It also helps you spot missing
+                    topics before you start writing. Use this with your <a
+                        href="/content-seo/content-strategy.html">content strategy</a> for best results.
+                </div>
+
+                <div class="image-placeholder">Image: Content Outline Template</div>
+                <p class="ai-prompt">AI IMAGE PROMPT: a flat illustration showing a content outline template on a
+                    notepad with H1 H2 H3 slots filled in, planning stage of content creation, clean white background,
+                    yellow notepad with blue pen, modern flat style</p>
+
+                <div class="summary-box">
+                    <h2>Summary</h2>
+                    <p>Use one H1 per page, follow a logical hierarchy, include keywords naturally, and make headings
+                        descriptive. Good heading structure helps both readers and search engines understand your
+                        content.</p>
+                    <p><strong>Next steps:</strong></p>
+                    <ul>
+                        <li>Read <a href="/content-seo/seo-friendly-content.html">How to Write SEO Friendly Content</a>
+                        </li>
+                        <li>Follow the <a href="/on-page-seo/on-page-seo-checklist.html">On-Page SEO Checklist</a></li>
+                        <li>Build a <a href="/content-seo/content-strategy.html">Content Strategy for SEO</a></li>
+                    </ul>
+                </div>
+
+                <div class="related-posts">
+                    <h2>Related Articles</h2>
+                    <ul>
+                        <li><a href="/content-seo/seo-friendly-content.html">How to Write SEO Friendly Content</a></li>
+                        <li><a href="/content-seo/content-strategy.html">Content Strategy for SEO</a></li>
+                        <li><a href="/on-page-seo/on-page-seo-checklist.html">On-Page SEO Checklist</a></li>
+                        <li><a href="/on-page-seo/title-tags-meta-descriptions.html">Title Tags and Meta
+                                Descriptions</a></li>
+                    </ul>
+                </div>
+
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-col">
+                <h4>SimpleSEO</h4>
+                <p style="font-size:.9rem;line-height:1.6">Learn SEO the simple way.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Categories</h4>
+                <ul>
+                    <li><a href="/seo-basics/">SEO Basics</a></li>
+                    <li><a href="/on-page-seo/">On-Page SEO</a></li>
+                    <li><a href="/technical-seo/">Technical SEO</a></li>
+                    <li><a href="/off-page-seo/">Off-Page SEO</a></li>
+                    <li><a href="/content-seo/">Content SEO</a></li>
+                    <li><a href="/seo-tools/">SEO Tools</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="/about.html">About</a></li>
+                    <li><a href="/contact.html">Contact</a></li>
+                    <li><a href="/privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="/terms-and-conditions.html">Terms and Conditions</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 SimpleSEO Blog. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+
+</html>

@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About SimpleSEO Blog - Learn SEO the Simple Way</title>
+    <meta name="description"
+        content="SimpleSEO is a free SEO learning blog that teaches search engine optimization in plain English. No jargon. No fluff. Just actionable SEO guides.">
+    <link rel="canonical" href="https://simpleseo.blog/about.html">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: #1a1a2e;
+            line-height: 1.7;
+            background: #f8f9fa;
+        }
+
+        a {
+            color: #e94560;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        a:hover {
+            color: #c73550;
+        }
+
+        .site-header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #fff;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: #e94560;
+        }
+
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .main-nav ul {
+            list-style: none;
+            display: flex;
+            gap: 8px;
+        }
+
+        .main-nav a {
+            color: rgba(255, 255, 255, 0.85);
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .main-nav a:hover {
+            color: #fff;
+            background: rgba(233, 69, 96, 0.2);
+        }
+
+        .page-hero {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: #fff;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .page-hero h1 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .page-hero p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .content-section {
+            padding: 60px 0;
+        }
+
+        .content-section h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            margin-top: 40px;
+        }
+
+        .content-section h2:first-child {
+            margin-top: 0;
+        }
+
+        .content-section p {
+            color: #444;
+            margin-bottom: 16px;
+            font-size: 1rem;
+        }
+
+        .content-section ul {
+            margin: 16px 0;
+            padding-left: 24px;
+            color: #444;
+        }
+
+        .content-section li {
+            margin-bottom: 8px;
+        }
+
+        .cta-box {
+            background: linear-gradient(135deg, #e94560, #c73550);
+            color: #fff;
+            padding: 40px;
+            border-radius: 12px;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .cta-box h2 {
+            color: #fff;
+            margin-bottom: 12px;
+        }
+
+        .cta-box p {
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 20px;
+        }
+
+        .cta-box a {
+            display: inline-block;
+            background: #fff;
+            color: #e94560;
+            padding: 12px 28px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .cta-box a:hover {
+            color: #c73550;
+        }
+
+        .site-footer {
+            background: #1a1a2e;
+            color: rgba(255, 255, 255, 0.7);
+            padding: 40px 20px;
+            margin-top: 60px;
+        }
+
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+
+        .footer-col h4 {
+            color: #fff;
+            font-size: 1rem;
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col li {
+            margin-bottom: 8px;
+        }
+
+        .footer-col a {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+
+        .footer-col a:hover {
+            color: #e94560;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 30px auto 0;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-toggle {
+                display: block;
+            }
+
+            .main-nav {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background: #1a1a2e;
+                padding: 20px;
+            }
+
+            .main-nav.active {
+                display: block;
+            }
+
+            .main-nav ul {
+                flex-direction: column;
+                gap: 4px;
+            }
+
+            .main-nav a {
+                display: block;
+                padding: 10px 14px;
+            }
+
+            .page-hero h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="/" class="logo">Simple<span>SEO</span></a>
+            <button class="nav-toggle" onclick="document.querySelector('.main-nav').classList.toggle('active')"
+                aria-label="Toggle menu">☰</button>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/seo-basics/">SEO Basics</a></li>
+                    <li><a href="/on-page-seo/">On-Page SEO</a></li>
+                    <li><a href="/technical-seo/">Technical SEO</a></li>
+                    <li><a href="/off-page-seo/">Off-Page SEO</a></li>
+                    <li><a href="/content-seo/">Content SEO</a></li>
+                    <li><a href="/seo-tools/">SEO Tools</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-hero">
+        <h1>About SimpleSEO</h1>
+        <p>We make SEO simple so anyone can learn it.</p>
+    </section>
+
+    <main>
+        <section class="content-section">
+            <div class="container">
+                <h2>Why This Blog Exists</h2>
+                <p>SEO can feel overwhelming. There are thousands of guides out there filled with technical jargon and
+                    confusing advice. We started SimpleSEO to change that.</p>
+                <p>Our mission is simple. Teach SEO in plain English so anyone can understand it and use it.</p>
+                <p>Whether you are a blogger, small business owner, or someone who just built their first website — this
+                    blog is for you.</p>
+
+                <h2>What You Will Learn</h2>
+                <p>We cover every major area of SEO. Here is what you can explore:</p>
+                <ul>
+                    <li><a href="/seo-basics/">SEO Basics</a> — Understand how search engines work and what SEO really
+                        means.</li>
+                    <li><a href="/on-page-seo/">On-Page SEO</a> — Optimize your pages with title tags, meta
+                        descriptions, and internal links.</li>
+                    <li><a href="/technical-seo/">Technical SEO</a> — Fix speed, crawling, sitemaps, and indexing
+                        issues.</li>
+                    <li><a href="/off-page-seo/">Off-Page SEO</a> — Build authority with backlinks and ethical link
+                        building.</li>
+                    <li><a href="/content-seo/">Content SEO</a> — Write content that ranks and keeps readers engaged.
+                    </li>
+                    <li><a href="/seo-tools/">SEO Tools</a> — Use free and paid tools to make your SEO work easier.</li>
+                </ul>
+
+                <h2>How We Write</h2>
+                <p>Every guide on SimpleSEO follows three rules:</p>
+                <ul>
+                    <li><strong>Simple language.</strong> We explain things like we are teaching a friend. No jargon.
+                    </li>
+                    <li><strong>Real examples.</strong> We show you exactly what to do with clear examples.</li>
+                    <li><strong>Action focused.</strong> Every post gives you steps you can follow right away.</li>
+                </ul>
+
+                <h2>Where to Start</h2>
+                <p>If you are brand new to SEO, start with our guide on <a href="/seo-basics/what-is-seo.html">What is
+                        SEO and How Search Engines Work</a>. It will give you a solid foundation.</p>
+                <p>Then move on to <a href="/seo-basics/keyword-research.html">Keyword Research Step by Step</a> and <a
+                        href="/on-page-seo/on-page-seo-checklist.html">On-Page SEO Checklist for Beginners</a>.</p>
+
+                <div class="cta-box">
+                    <h2>Ready to Start Learning?</h2>
+                    <p>Jump into our beginner guides and start improving your search rankings today.</p>
+                    <a href="/seo-basics/">Start with SEO Basics →</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-col">
+                <h4>SimpleSEO</h4>
+                <p style="font-size: 0.9rem; line-height: 1.6;">Learn SEO the simple way. Free guides, tutorials, and
+                    checklists to help you rank higher on Google.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Categories</h4>
+                <ul>
+                    <li><a href="/seo-basics/">SEO Basics</a></li>
+                    <li><a href="/on-page-seo/">On-Page SEO</a></li>
+                    <li><a href="/technical-seo/">Technical SEO</a></li>
+                    <li><a href="/off-page-seo/">Off-Page SEO</a></li>
+                    <li><a href="/content-seo/">Content SEO</a></li>
+                    <li><a href="/seo-tools/">SEO Tools</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="/about.html">About</a></li>
+                    <li><a href="/contact.html">Contact</a></li>
+                    <li><a href="/privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="/terms-and-conditions.html">Terms and Conditions</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 SimpleSEO Blog. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

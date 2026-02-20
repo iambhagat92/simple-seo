@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google Search Console Guide for Beginners - SimpleSEO</title>
+    <meta name="description"
+        content="Learn how to set up and use Google Search Console for SEO. Monitor rankings, find keywords, submit sitemaps, and fix site issues with this beginner guide.">
+    <link rel="canonical" href="https://simpleseo.blog/seo-tools/google-search-console.html">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: #1a1a2e;
+            line-height: 1.8;
+            background: #f8f9fa
+        }
+
+        a {
+            color: #e94560;
+            text-decoration: none
+        }
+
+        a:hover {
+            color: #c73550
+        }
+
+        .site-header {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            color: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, .15)
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #fff
+        }
+
+        .logo span {
+            color: #e94560
+        }
+
+        .nav-toggle {
+            display: none;
+            background: 0 0;
+            border: 0;
+            color: #fff;
+            font-size: 1.5rem;
+            cursor: pointer
+        }
+
+        .main-nav ul {
+            list-style: none;
+            display: flex;
+            gap: 8px
+        }
+
+        .main-nav a {
+            color: rgba(255, 255, 255, .85);
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-size: .9rem;
+            font-weight: 500
+        }
+
+        .main-nav a:hover,
+        .main-nav a.active {
+            color: #fff;
+            background: rgba(233, 69, 96, .2)
+        }
+
+        .post-hero {
+            background: linear-gradient(135deg, #1a1a2e, #16213e 50%, #0f3460);
+            color: #fff;
+            padding: 60px 20px;
+            text-align: center
+        }
+
+        .post-hero .breadcrumb {
+            font-size: .85rem;
+            color: rgba(255, 255, 255, .6);
+            margin-bottom: 16px
+        }
+
+        .post-hero .breadcrumb a {
+            color: rgba(255, 255, 255, .7)
+        }
+
+        .post-hero h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.3
+        }
+
+        .post-hero .post-meta {
+            color: rgba(255, 255, 255, .6);
+            font-size: .9rem
+        }
+
+        .container {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 0 20px
+        }
+
+        .article-body {
+            padding: 50px 0
+        }
+
+        .article-body h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 40px 0 16px
+        }
+
+        .article-body p {
+            color: #444;
+            margin-bottom: 16px;
+            font-size: 1.02rem
+        }
+
+        .article-body ul,
+        .article-body ol {
+            margin: 16px 0;
+            padding-left: 24px;
+            color: #444
+        }
+
+        .article-body li {
+            margin-bottom: 8px
+        }
+
+        .image-placeholder {
+            background: linear-gradient(135deg, #e9ecef, #dee2e6);
+            border: 2px dashed #adb5bd;
+            border-radius: 12px;
+            padding: 60px 20px;
+            text-align: center;
+            color: #6c757d;
+            font-weight: 600;
+            margin: 28px 0 8px
+        }
+
+        .ai-prompt {
+            background: #f0f0f5;
+            border-left: 4px solid #e94560;
+            padding: 12px 16px;
+            font-size: .82rem;
+            color: #6c757d;
+            margin-bottom: 28px;
+            border-radius: 0 8px 8px 0
+        }
+
+        .step-box {
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin: 16px 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, .04)
+        }
+
+        .step-box .step-num {
+            display: inline-block;
+            background: #e94560;
+            color: #fff;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 28px;
+            font-weight: 700;
+            font-size: .85rem;
+            margin-right: 10px
+        }
+
+        .tip-box {
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+            border-left: 4px solid #4caf50;
+            padding: 16px 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 24px 0
+        }
+
+        .tip-box strong {
+            color: #2e7d32
+        }
+
+        .summary-box {
+            background: #fff;
+            border: 2px solid #e94560;
+            border-radius: 12px;
+            padding: 28px;
+            margin: 40px 0
+        }
+
+        .summary-box h2 {
+            margin-top: 0;
+            color: #e94560
+        }
+
+        .related-posts {
+            background: #fff;
+            border-radius: 12px;
+            padding: 32px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, .06);
+            border: 1px solid #eee;
+            margin: 40px 0
+        }
+
+        .related-posts h2 {
+            margin-top: 0
+        }
+
+        .related-posts ul {
+            list-style: none;
+            padding: 0
+        }
+
+        .related-posts li {
+            margin-bottom: 12px;
+            padding-left: 20px;
+            position: relative
+        }
+
+        .related-posts li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #e94560;
+            font-weight: 700
+        }
+
+        .site-footer {
+            background: #1a1a2e;
+            color: rgba(255, 255, 255, .7);
+            padding: 40px 20px;
+            margin-top: 60px
+        }
+
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px
+        }
+
+        .footer-col h4 {
+            color: #fff;
+            margin-bottom: 16px;
+            font-weight: 600
+        }
+
+        .footer-col ul {
+            list-style: none
+        }
+
+        .footer-col li {
+            margin-bottom: 8px
+        }
+
+        .footer-col a {
+            color: rgba(255, 255, 255, .6);
+            font-size: .9rem
+        }
+
+        .footer-col a:hover {
+            color: #e94560
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 30px auto 0;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, .1);
+            text-align: center;
+            font-size: .85rem
+        }
+
+        @media(max-width:768px) {
+            .nav-toggle {
+                display: block
+            }
+
+            .main-nav {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background: #1a1a2e;
+                padding: 20px
+            }
+
+            .main-nav.active {
+                display: block
+            }
+
+            .main-nav ul {
+                flex-direction: column;
+                gap: 4px
+            }
+
+            .main-nav a {
+                display: block;
+                padding: 10px 14px
+            }
+
+            .post-hero h1 {
+                font-size: 1.7rem
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="header-inner"><a href="/" class="logo">Simple<span>SEO</span></a><button class="nav-toggle"
+                onclick="document.querySelector('.main-nav').classList.toggle('active')"
+                aria-label="Toggle menu">☰</button>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/seo-basics/">SEO Basics</a></li>
+                    <li><a href="/on-page-seo/">On-Page SEO</a></li>
+                    <li><a href="/technical-seo/">Technical SEO</a></li>
+                    <li><a href="/off-page-seo/">Off-Page SEO</a></li>
+                    <li><a href="/content-seo/">Content SEO</a></li>
+                    <li><a href="/seo-tools/" class="active">SEO Tools</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="post-hero">
+        <div class="breadcrumb"><a href="/">Home</a> / <a href="/seo-tools/">SEO Tools</a> / Google Search Console</div>
+        <h1>Google Search Console Guide for Beginners</h1>
+        <p class="post-meta">SEO Tools · 12 min read</p>
+    </section>
+
+    <main>
+        <article class="article-body">
+            <div class="container">
+
+                <div class="image-placeholder">Feature Image Here</div>
+                <p class="ai-prompt">AI IMAGE PROMPT: a flat illustration showing the Google Search Console dashboard
+                    interface with performance graphs, keyword data, and site metrics, monitoring tool concept, clean
+                    white background, Google brand colors blue green yellow red, modern flat design</p>
+
+                <p>Google Search Console (GSC) is the most important free SEO tool available. It is made by Google and
+                    gives you direct data about how Google sees your website.</p>
+
+                <p>If you only use one <a href="/seo-tools/seo-tools-beginners.html">SEO tool</a>, make it this one.</p>
+
+                <h2>What Google Search Console Shows You</h2>
+
+                <p>GSC provides data that no other tool can give you because it comes directly from Google:</p>
+
+                <ul>
+                    <li>Which keywords bring traffic to your site</li>
+                    <li>Your average position for each keyword</li>
+                    <li>How many clicks and impressions each page gets</li>
+                    <li>Which pages have indexing problems</li>
+                    <li>Mobile usability issues</li>
+                    <li>Core Web Vitals performance</li>
+                    <li>Backlinks pointing to your site</li>
+                </ul>
+
+                <h2>How to Set Up Google Search Console</h2>
+
+                <div class="step-box">
+                    <span class="step-num">1</span>
+                    <strong>Go to search.google.com/search-console</strong>
+                    <p style="margin:8px 0 0;color:#666">Sign in with your Google account.</p>
+                </div>
+
+                <div class="step-box">
+                    <span class="step-num">2</span>
+                    <strong>Add your property</strong>
+                    <p style="margin:8px 0 0;color:#666">Choose "URL prefix" and enter your full website URL including
+                        https://.</p>
+                </div>
+
+                <div class="step-box">
+                    <span class="step-num">3</span>
+                    <strong>Verify ownership</strong>
+                    <p style="margin:8px 0 0;color:#666">The easiest method is HTML file upload. Download the file from
+                        GSC and upload it to your site root. Other methods include DNS verification and HTML tag.</p>
+                </div>
+
+                <div class="step-box">
+                    <span class="step-num">4</span>
+                    <strong>Submit your sitemap</strong>
+                    <p style="margin:8px 0 0;color:#666">Go to Sitemaps in the left menu and submit your <a
+                            href="/technical-seo/xml-sitemap-robots-txt.html">XML sitemap</a> URL (usually
+                        yoursite.com/sitemap.xml).</p>
+                </div>
+
+                <div class="step-box">
+                    <span class="step-num">5</span>
+                    <strong>Wait for data</strong>
+                    <p style="margin:8px 0 0;color:#666">GSC needs a few days to start showing data. Be patient — it
+                        takes time to collect information.</p>
+                </div>
+
+                <div class="image-placeholder">Image: GSC Setup Process</div>
+                <p class="ai-prompt">AI IMAGE PROMPT: a flat illustration showing the Google Search Console setup
+                    process in 5 steps with connected numbered circles, account creation, property addition,
+                    verification, sitemap submission, clean white background, Google blue and green colors</p>
+
+                <h2>Understanding the Performance Report</h2>
+
+                <p>The Performance report is the most useful section. It shows four key metrics:</p>
+
+                <ul>
+                    <li><strong>Total clicks:</strong> How many times people clicked through to your site from Google
+                    </li>
+                    <li><strong>Total impressions:</strong> How many times your pages appeared in search results</li>
+                    <li><strong>Average CTR:</strong> What percentage of impressions turned into clicks</li>
+                    <li><strong>Average position:</strong> Where your pages rank on average</li>
+                </ul>
+
+                <p>Use filters to see data for specific pages, keywords, countries, devices, and date ranges. This tells
+                    you exactly what is working with your <a href="/seo-basics/what-is-seo.html">SEO</a>.</p>
+
+                <div class="image-placeholder">Image: Performance Report Overview</div>
+                <p class="ai-prompt">AI IMAGE PROMPT: a flat illustration showing a performance dashboard with four
+                    metric cards for clicks, impressions, CTR, and average position, with a line graph below showing
+                    trends over time, analytics concept, clean white background, blue purple and green data colors</p>
+
+                <h2>Finding Keyword Opportunities</h2>
+
+                <p>One of the best uses of GSC is finding quick wins for <a
+                        href="/seo-basics/keyword-research.html">keyword optimization</a>.</p>
+
+                <p>Go to Performance → Queries. Look for keywords where:</p>
+
+                <ul>
+                    <li><strong>Position is 8-20:</strong> You are close to page 1 but not there yet. These are your
+                        biggest opportunities.</li>
+                    <li><strong>Impressions are high but clicks are low:</strong> Your title or meta description needs
+                        improvement. Use our <a href="/on-page-seo/title-tags-meta-descriptions.html">title tags
+                            guide</a>.</li>
+                    <li><strong>CTR is below 3%:</strong> Your snippet is not compelling enough. Rewrite it.</li>
+                </ul>
+
+                <h2>Checking Index Coverage</h2>
+
+                <p>The Coverage report (called "Pages" in newer versions) shows which of your pages Google has indexed
+                    and which have issues.</p>
+
+                <p>Common issues include:</p>
+
+                <ul>
+                    <li><strong>Excluded pages:</strong> Pages Google chose not to index (duplicates, thin content)</li>
+                    <li><strong>Crawl errors:</strong> Pages Google could not access (404 errors, server errors)</li>
+                    <li><strong>Redirect issues:</strong> Problems with how pages redirect</li>
+                </ul>
+
+                <p>Fix errors starting with the most important pages. Follow <a
+                        href="/technical-seo/technical-seo-basics.html">technical SEO best practices</a> to resolve
+                    common issues.</p>
+
+                <h2>Using URL Inspection</h2>
+
+                <p>The URL Inspection tool lets you check any specific URL on your site. It shows:</p>
+
+                <ul>
+                    <li>Whether the page is indexed</li>
+                    <li>When it was last crawled</li>
+                    <li>Whether there are any problems</li>
+                    <li>A "Request Indexing" button to ask Google to crawl it faster</li>
+                </ul>
+
+                <p>Use this when you publish new content or make significant changes to existing pages.</p>
+
+                <div class="image-placeholder">Image: URL Inspection Tool</div>
+                <p class="ai-prompt">AI IMAGE PROMPT: a flat illustration showing the URL inspection interface with a
+                    URL being analyzed by Google's crawler, showing indexing status and crawl details, site inspection
+                    concept, clean white background, Google blue colors, modern flat design</p>
+
+                <h2>Monitoring Core Web Vitals</h2>
+
+                <p>GSC has a dedicated Core Web Vitals section under Experience. It shows how your pages perform for
+                    real users.</p>
+
+                <p>The report separates mobile and desktop data and groups pages into Good, Needs Improvement, and Poor.
+                    Focus on fixing pages in the Poor category first.</p>
+
+                <p>Improve your scores with our <a href="/technical-seo/site-speed-optimization.html">website speed
+                        optimization guide</a>.</p>
+
+                <h2>Checking Backlinks</h2>
+
+                <p>Under Links in the left menu, GSC shows your external links (backlinks). You can see which sites link
+                    to you most and which pages get the most links.</p>
+
+                <p>While the data is not as complete as paid tools, it is reliable since it comes directly from Google.
+                    Learn more about links in our <a href="/off-page-seo/backlinks-explained.html">backlinks guide</a>.
+                </p>
+
+                <div class="tip-box">
+                    <strong>Tip:</strong> Check Google Search Console weekly. Review your performance report for trends,
+                    fix any new errors promptly, and look for keyword opportunities. Set up email alerts in GSC settings
+                    so Google notifies you of critical issues automatically. Combine GSC data with strong <a
+                        href="/on-page-seo/on-page-seo-checklist.html">on-page optimization</a> for the best results.
+                </div>
+
+                <div class="image-placeholder">Image: Weekly GSC Checklist</div>
+                <p class="ai-prompt">AI IMAGE PROMPT: a flat illustration showing a weekly checklist for Google Search
+                    Console tasks with checkmarks for reviewing performance, checking errors, finding opportunities, and
+                    monitoring vitals, weekly routine concept, clean white background, green checkmarks</p>
+
+                <div class="summary-box">
+                    <h2>Summary</h2>
+                    <p>Google Search Console is free and essential. Set it up, submit your sitemap, and check it weekly.
+                        Use Performance reports to find keyword opportunities, fix index errors promptly, and monitor
+                        Core Web Vitals.</p>
+                    <p><strong>Next steps:</strong></p>
+                    <ul>
+                        <li>Explore <a href="/seo-tools/free-keyword-research-tools.html">Free Keyword Research
+                                Tools</a></li>
+                        <li>Review <a href="/seo-tools/seo-tools-beginners.html">SEO Tools for Beginners</a></li>
+                        <li>Learn <a href="/technical-seo/technical-seo-basics.html">Technical SEO Basics</a></li>
+                    </ul>
+                </div>
+
+                <div class="related-posts">
+                    <h2>Related Articles</h2>
+                    <ul>
+                        <li><a href="/seo-tools/seo-tools-beginners.html">SEO Tools Beginners Should Use</a></li>
+                        <li><a href="/seo-tools/free-keyword-research-tools.html">Free Keyword Research Tools</a></li>
+                        <li><a href="/technical-seo/xml-sitemap-robots-txt.html">XML Sitemap and Robots.txt</a></li>
+                        <li><a href="/seo-basics/keyword-research.html">Keyword Research Step by Step</a></li>
+                    </ul>
+                </div>
+
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-col">
+                <h4>SimpleSEO</h4>
+                <p style="font-size:.9rem;line-height:1.6">Learn SEO the simple way.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Categories</h4>
+                <ul>
+                    <li><a href="/seo-basics/">SEO Basics</a></li>
+                    <li><a href="/on-page-seo/">On-Page SEO</a></li>
+                    <li><a href="/technical-seo/">Technical SEO</a></li>
+                    <li><a href="/off-page-seo/">Off-Page SEO</a></li>
+                    <li><a href="/content-seo/">Content SEO</a></li>
+                    <li><a href="/seo-tools/">SEO Tools</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="/about.html">About</a></li>
+                    <li><a href="/contact.html">Contact</a></li>
+                    <li><a href="/privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="/terms-and-conditions.html">Terms and Conditions</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 SimpleSEO Blog. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+
+</html>

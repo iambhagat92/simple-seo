@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keyword Research Step by Step - SimpleSEO</title>
+    <meta name="description"
+        content="Learn keyword research step by step. Find the right keywords to target, analyze search volume, and pick terms that will drive traffic to your website.">
+    <link rel="canonical" href="https://simpleseo.blog/seo-basics/keyword-research.html">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: #1a1a2e;
+            line-height: 1.8;
+            background: #f8f9fa
+        }
+
+        a {
+            color: #e94560;
+            text-decoration: none
+        }
+
+        a:hover {
+            color: #c73550
+        }
+
+        .site-header {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            color: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, .15)
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #fff
+        }
+
+        .logo span {
+            color: #e94560
+        }
+
+        .nav-toggle {
+            display: none;
+            background: 0 0;
+            border: 0;
+            color: #fff;
+            font-size: 1.5rem;
+            cursor: pointer
+        }
+
+        .main-nav ul {
+            list-style: none;
+            display: flex;
+            gap: 8px
+        }
+
+        .main-nav a {
+            color: rgba(255, 255, 255, .85);
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-size: .9rem;
+            font-weight: 500
+        }
+
+        .main-nav a:hover,
+        .main-nav a.active {
+            color: #fff;
+            background: rgba(233, 69, 96, .2)
+        }
+
+        .post-hero {
+            background: linear-gradient(135deg, #1a1a2e, #16213e 50%, #0f3460);
+            color: #fff;
+            padding: 60px 20px;
+            text-align: center
+        }
+
+        .post-hero .breadcrumb {
+            font-size: .85rem;
+            color: rgba(255, 255, 255, .6);
+            margin-bottom: 16px
+        }
+
+        .post-hero .breadcrumb a {
+            color: rgba(255, 255, 255, .7)
+        }
+
+        .post-hero .breadcrumb a:hover {
+            color: #e94560
+        }
+
+        .post-hero h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.3
+        }
+
+        .post-hero .post-meta {
+            color: rgba(255, 255, 255, .6);
+            font-size: .9rem
+        }
+
+        .container {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 0 20px
+        }
+
+        .article-body {
+            padding: 50px 0
+        }
+
+        .article-body h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 40px 0 16px;
+            color: #1a1a2e
+        }
+
+        .article-body h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin: 28px 0 12px
+        }
+
+        .article-body p {
+            color: #444;
+            margin-bottom: 16px;
+            font-size: 1.02rem
+        }
+
+        .article-body ul,
+        .article-body ol {
+            margin: 16px 0;
+            padding-left: 24px;
+            color: #444
+        }
+
+        .article-body li {
+            margin-bottom: 8px
+        }
+
+        .image-placeholder {
+            background: linear-gradient(135deg, #e9ecef, #dee2e6);
+            border: 2px dashed #adb5bd;
+            border-radius: 12px;
+            padding: 60px 20px;
+            text-align: center;
+            color: #6c757d;
+            font-weight: 600;
+            margin: 28px 0 8px;
+            font-size: .95rem
+        }
+
+        .ai-prompt {
+            background: #f0f0f5;
+            border-left: 4px solid #e94560;
+            padding: 12px 16px;
+            font-size: .82rem;
+            color: #6c757d;
+            margin-bottom: 28px;
+            border-radius: 0 8px 8px 0
+        }
+
+        .tip-box {
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+            border-left: 4px solid #4caf50;
+            padding: 16px 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 24px 0
+        }
+
+        .tip-box strong {
+            color: #2e7d32
+        }
+
+        .summary-box {
+            background: #fff;
+            border: 2px solid #e94560;
+            border-radius: 12px;
+            padding: 28px;
+            margin: 40px 0
+        }
+
+        .summary-box h2 {
+            margin-top: 0;
+            color: #e94560
+        }
+
+        .related-posts {
+            background: #fff;
+            border-radius: 12px;
+            padding: 32px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, .06);
+            border: 1px solid #eee;
+            margin: 40px 0
+        }
+
+        .related-posts h2 {
+            margin-top: 0
+        }
+
+        .related-posts ul {
+            list-style: none;
+            padding: 0
+        }
+
+        .related-posts li {
+            margin-bottom: 12px;
+            padding-left: 20px;
+            position: relative
+        }
+
+        .related-posts li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #e94560;
+            font-weight: 700
+        }
+
+        .site-footer {
+            background: #1a1a2e;
+            color: rgba(255, 255, 255, .7);
+            padding: 40px 20px;
+            margin-top: 60px
+        }
+
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px
+        }
+
+        .footer-col h4 {
+            color: #fff;
+            margin-bottom: 16px;
+            font-weight: 600
+        }
+
+        .footer-col ul {
+            list-style: none
+        }
+
+        .footer-col li {
+            margin-bottom: 8px
+        }
+
+        .footer-col a {
+            color: rgba(255, 255, 255, .6);
+            font-size: .9rem
+        }
+
+        .footer-col a:hover {
+            color: #e94560
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 30px auto 0;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, .1);
+            text-align: center;
+            font-size: .85rem
+        }
+
+        @media(max-width:768px) {
+            .nav-toggle {
+                display: block
+            }
+
+            .main-nav {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background: #1a1a2e;
+                padding: 20px
+            }
+
+            .main-nav.active {
+                display: block
+            }
+
+            .main-nav ul {
+                flex-direction: column;
+                gap: 4px
+            }
+
+            .main-nav a {
+                display: block;
+                padding: 10px 14px
+            }
+
+            .post-hero h1 {
+                font-size: 1.7rem
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="header-inner"><a href="/" class="logo">Simple<span>SEO</span></a><button class="nav-toggle"
+                onclick="document.querySelector('.main-nav').classList.toggle('active')"
+                aria-label="Toggle menu">☰</button>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/seo-basics/" class="active">SEO Basics</a></li>
+                    <li><a href="/on-page-seo/">On-Page SEO</a></li>
+                    <li><a href="/technical-seo/">Technical SEO</a></li>
+                    <li><a href="/off-page-seo/">Off-Page SEO</a></li>
+                    <li><a href="/content-seo/">Content SEO</a></li>
+                    <li><a href="/seo-tools/">SEO Tools</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="post-hero">
+        <div class="breadcrumb"><a href="/">Home</a> / <a href="/seo-basics/">SEO Basics</a> / Keyword Research</div>
+        <h1>Keyword Research Step by Step</h1>
+        <p class="post-meta">SEO Basics · 12 min read</p>
+    </section>
+
+    <main>
+        <article class="article-body">
+            <div class="container">
+
+                <div class="image-placeholder">Feature Image Here</div>
+                <p class="ai-prompt">AI IMAGE PROMPT: a flat illustration showing a person using a laptop with keyword
+                    suggestions floating around the screen, magnifying glass highlighting search terms, SEO keyword
+                    research concept, clean white background, blue and coral accent colors</p>
+
+                <p>Keyword research is the process of finding words and phrases that people type into search engines. It
+                    is the first step in any SEO strategy.</p>
+
+                <p>Without keyword research, you are guessing what your audience wants. With it, you know exactly what
+                    to write about and which words to use.</p>
+
+                <p>This guide will walk you through the entire process step by step. No experience needed.</p>
+
+                <h2>Why Keyword Research Matters</h2>
+
+                <p>Imagine writing an amazing blog post that no one searches for. All that effort would be wasted.
+                    Keyword research prevents that.</p>
+
+                <p>When you know what people are searching for, you can create content that matches their needs. This is
+                    how you get free traffic from Google.</p>
+
+                <p>Keyword research also helps you understand your audience. Their searches reveal their problems,
+                    questions, and desires.</p>
+
+                <div class="image-placeholder">Image: Keyword Research Benefits</div>
+                <p class="ai-prompt">AI IMAGE PROMPT: a flat illustration showing three connected icons representing
+                    audience understanding, content planning, and traffic growth, with a keyword search bar in the
+                    center, clean background, modern flat design, blue and green colors</p>
+
+                <h2>Step 1: Brainstorm Seed Keywords</h2>
+
+                <p>Start with broad topics related to your website. These are called seed keywords.</p>
+
+                <p>For example, if you run a fitness blog, your seed keywords might be:</p>
+                <ul>
+                    <li>Weight loss</li>
+                    <li>Home workouts</li>
+                    <li>Healthy recipes</li>
+                    <li>Running tips</li>
+                </ul>
+
+                <p>Write down 5 to 10 seed keywords. Do not overthink this. Just list the main topics your audience
+                    cares about.</p>
+
+                <h2>Step 2: Use Keyword Research Tools</h2>
+
+                <p>Now take your seed keywords and plug them into a keyword research tool. These tools show you related
+                    keywords, search volume, and competition.</p>
+
+                <p>Here are some great <a href="/seo-tools/free-keyword-research-tools.html">free keyword research
+                        tools</a> to start with:</p>
+                <ul>
+                    <li><strong>Google Keyword Planner</strong> — Free with a Google Ads account.</li>
+                    <li><strong>Ubersuggest</strong> — Shows keyword ideas, volume, and difficulty.</li>
+                    <li><strong>AnswerThePublic</strong> — Shows questions people ask about your topic.</li>
+                    <li><strong>Google Search Console</strong> — Shows keywords your site already ranks for. See our <a
+                            href="/seo-tools/google-search-console.html">Google Search Console guide</a>.</li>
+                </ul>
+
+                <div class="image-placeholder">Image: Keyword Research Tool Dashboard</div>
+                <p class="ai-prompt">AI IMAGE PROMPT: a flat illustration showing a keyword research tool interface with
+                    search volume bars, keyword suggestions list, and difficulty scores, clean dashboard design, SEO
+                    tool concept, white background, purple and blue colors</p>
+
+                <h2>Step 3: Analyze Search Volume</h2>
+
+                <p>Search volume tells you how many times a keyword is searched per month. Higher volume means more
+                    potential traffic.</p>
+
+                <p>But do not just chase high-volume keywords. They are usually very competitive. Beginners should
+                    target keywords with moderate volume — between 100 and 1,000 monthly searches.</p>
+
+                <h2>Step 4: Check Keyword Difficulty</h2>
+
+                <p>Keyword difficulty tells you how hard it is to rank for a keyword. Tools usually show this as a score
+                    from 0 to 100.</p>
+
+                <p>As a beginner, target keywords with low difficulty (under 30). You can go after harder keywords later
+                    once your site builds authority through <a
+                        href="/off-page-seo/backlinks-explained.html">backlinks</a>.</p>
+
+                <h2>Step 5: Understand Search Intent</h2>
+
+                <p>Search intent is the reason behind a search. There are four types:</p>
+
+                <ol>
+                    <li><strong>Informational</strong> — The person wants to learn something. Example: "what is SEO"
+                    </li>
+                    <li><strong>Navigational</strong> — The person wants a specific website. Example: "Google Analytics
+                        login"</li>
+                    <li><strong>Commercial</strong> — The person is comparing options. Example: "best SEO tools"</li>
+                    <li><strong>Transactional</strong> — The person wants to buy. Example: "buy SEO course"</li>
+                </ol>
+
+                <p>Match your content to the search intent. If someone searches "what is SEO," they want an
+                    informational article, not a sales page. Read <a href="/seo-basics/what-is-seo.html">our SEO basics
+                        guide</a> for a good example.</p>
+
+                <div class="image-placeholder">Image: Search Intent Types</div>
+                <p class="ai-prompt">AI IMAGE PROMPT: a flat illustration showing four quadrants labeled Informational,
+                    Navigational, Commercial, and Transactional with simple icons for each search intent type, clean
+                    white background, colorful modern flat design, SEO concept</p>
+
+                <h2>Step 6: Pick Your Target Keywords</h2>
+
+                <p>Now choose your best keywords. Look for the sweet spot:</p>
+                <ul>
+                    <li>Decent search volume (100 to 1,000 monthly searches)</li>
+                    <li>Low keyword difficulty (under 30)</li>
+                    <li>Clear search intent you can match</li>
+                    <li>Relevant to your website and audience</li>
+                </ul>
+
+                <p>Pick one primary keyword for each page or blog post. Add 3 to 5 related keywords to include naturally
+                    in your content.</p>
+
+                <div class="tip-box">
+                    <strong>Tip:</strong> Long-tail keywords (3+ words) are easier to rank for and often convert better.
+                    Instead of targeting "SEO," target "SEO tips for small businesses." Use these when writing <a
+                        href="/content-seo/seo-friendly-content.html">SEO friendly content</a>.
+                </div>
+
+                <h2>Step 7: Create Content Around Your Keywords</h2>
+
+                <p>Once you have your keywords, create content that matches the search intent perfectly. Use your
+                    primary keyword in:</p>
+
+                <ul>
+                    <li>The <a href="/on-page-seo/title-tags-meta-descriptions.html">title tag and meta description</a>
+                    </li>
+                    <li>The main heading (H1)</li>
+                    <li>The first paragraph</li>
+                    <li>A few subheadings</li>
+                    <li>Naturally throughout the content</li>
+                </ul>
+
+                <p>Do not stuff keywords. Write naturally. Google is smart enough to understand your topic without
+                    keyword repetition.</p>
+
+                <div class="image-placeholder">Image: Keyword Placement in Content</div>
+                <p class="ai-prompt">AI IMAGE PROMPT: a flat illustration showing a blog post layout with highlighted
+                    areas where keywords should be placed like title, headings, first paragraph, and body text, SEO
+                    on-page optimization concept, clean background, red highlights on white document</p>
+
+                <div class="summary-box">
+                    <h2>Summary</h2>
+                    <p>Keyword research is finding what your audience searches for and creating content to match. Start
+                        with seed keywords, use free tools, check volume and difficulty, understand intent, and pick the
+                        best opportunities.</p>
+                    <p><strong>Next steps:</strong></p>
+                    <ul>
+                        <li>Try <a href="/seo-tools/free-keyword-research-tools.html">Free Keyword Research Tools</a>
+                        </li>
+                        <li>Read <a href="/on-page-seo/on-page-seo-checklist.html">On-Page SEO Checklist for
+                                Beginners</a></li>
+                        <li>Learn <a href="/content-seo/seo-friendly-content.html">How to Write SEO Friendly Content</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="related-posts">
+                    <h2>Related Articles</h2>
+                    <ul>
+                        <li><a href="/seo-basics/what-is-seo.html">What is SEO and How Search Engines Work</a></li>
+                        <li><a href="/seo-basics/how-google-rankings-work.html">How Google Rankings Work</a></li>
+                        <li><a href="/seo-tools/free-keyword-research-tools.html">Free Keyword Research Tools</a></li>
+                        <li><a href="/on-page-seo/title-tags-meta-descriptions.html">Title Tags and Meta Descriptions
+                                Explained</a></li>
+                        <li><a href="/content-seo/content-strategy.html">Content Strategy for SEO</a></li>
+                    </ul>
+                </div>
+
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-col">
+                <h4>SimpleSEO</h4>
+                <p style="font-size:.9rem;line-height:1.6">Learn SEO the simple way. Free guides and checklists.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Categories</h4>
+                <ul>
+                    <li><a href="/seo-basics/">SEO Basics</a></li>
+                    <li><a href="/on-page-seo/">On-Page SEO</a></li>
+                    <li><a href="/technical-seo/">Technical SEO</a></li>
+                    <li><a href="/off-page-seo/">Off-Page SEO</a></li>
+                    <li><a href="/content-seo/">Content SEO</a></li>
+                    <li><a href="/seo-tools/">SEO Tools</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="/about.html">About</a></li>
+                    <li><a href="/contact.html">Contact</a></li>
+                    <li><a href="/privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="/terms-and-conditions.html">Terms and Conditions</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 SimpleSEO Blog. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+
+</html>
